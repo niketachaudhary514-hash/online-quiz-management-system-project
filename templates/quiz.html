@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="quiz-card quiz-box"
+     data-name="{{ name }}"
+     data-roll="{{ roll }}"
+     data-email="{{ email }}">
+
+            <div class="quiz-header">
+
+                <div>
+                    <h2>Quiz Master</h2>
+                    <p class="student-name">Welcome, {{ name }}!</p>
+                </div>
+
+                <div class="timer">
+                    <span>Time Left</span>
+                    <h2 id="timer">10:00</h2>
+                </div>
+
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <p id="question-number">Question 1 of 10</p>
+
+            <h3 id="question">Question will appear here</h3>
+
+            <div id="options"></div>
+
+            <div class="quiz-buttons">
+
+                <button id="previous" class="secondary-btn">
+                    Previous
+                </button>
+
+                <button id="next" class="btn">
+                    Next
+                </button>
+
+            </div>
+
+            <button id="submit" class="submit-btn">
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

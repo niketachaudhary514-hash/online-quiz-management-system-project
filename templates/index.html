@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="quiz-card">
+
+            <h1>ONLINE QUIZ</h1>
+
+            <h2>Welcome to Quiz Master</h2>
+
+            <p>
+                Test your knowledge with our online quiz.
+                Read each question carefully and select the correct answer.
+            </p>
+
+            <div class="info">
+                <p>📚 Multiple Choice Questions</p>
+                <p>⏱️ Time-Based Quiz</p>
+                <p>📊 Instant Result</p>
+            </div>
+
+            <a href="/register" class="btn">Start Quiz</a>
+<br>
+
+<a href="/admin-results" class="admin-link">
+    View Admin Results
+</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
