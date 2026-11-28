@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,38 +9,59 @@
 <body>
 
 <div class="container">
-    <div class="quiz-card">
+    <div class="quiz-card admin-card">
 
-        <h1>Student Quiz Results</h1>
+        <h1 class="admin-heading">Student Quiz Results</h1>
 
-        <table border="1" cellpadding="10" cellspacing="0" width="100%">
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Roll No.</th>
-                <th>Email</th>
-                <th>Score</th>
-                <th>Total</th>
-                <th>Percentage</th>
-            </tr>
+        <p class="admin-subtitle">
+            All registered students and their quiz performance
+        </p>
 
-            {% for student in students %}
-            <tr>
-                <td>{{ student[0] }}</td>
-                <td>{{ student[1] }}</td>
-                <td>{{ student[2] }}</td>
-                <td>{{ student[3] }}</td>
-                <td>{{ student[4] }}</td>
-                <td>{{ student[5] }}</td>
-                <td>{{ student[6] }}%</td>
-            </tr>
-            {% endfor %}
+        <div class="table-container">
 
-        </table>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Roll No.</th>
+                        <th>Email</th>
+                        <th>Score</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
 
-        <br>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student[0] }}</td>
+                        <td>{{ student[1] }}</td>
+                        <td>{{ student[2] }}</td>
+                        <td>{{ student[3] }}</td>
+                        <td>{{ student[4] }}</td>
+                        <td>{{ student[5] }}</td>
+                        <td>
+                            <span class="percentage">
+                                {{ student[6] }}%
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
 
-        <a href="/" class="btn">Back to Home</a>
+                    {% if not students %}
+                    <tr>
+                        <td colspan="7" class="empty-results">
+                            No quiz results available yet.
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+
+        </div>
+
+        <a href="/" class="btn admin-back-btn">Back to Home</a>
 
     </div>
 </div>
