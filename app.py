@@ -90,7 +90,7 @@ def admin_login():
 
         password = request.form.get('password')
 
-        if password == "admin123":
+        if password == "kairo123":
             session['admin'] = True
             return redirect(url_for('admin_results'))
 
