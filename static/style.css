@@ -508,3 +508,83 @@ tbody tr:last-child td {
     }
 
 }
+/* Admin Dashboard Summary */
+
+.dashboard-summary {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    flex: 1;
+    min-width: 180px;
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #dbeafe;
+}
+
+.summary-card h3 {
+    font-size: 16px;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-summary {
+        flex-direction: column;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+
+}
+/* Student Search Box */
+
+.search-box {
+    margin: 20px 0;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+/* Export Results Button */
+
+.export-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.export-btn:hover {
+    background: #15803d;
+}

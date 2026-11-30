@@ -3,7 +3,9 @@
 <html>
 <head>
     <title>Admin Results</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -17,6 +19,40 @@
             All registered students and their quiz performance
         </p>
 
+        <!-- Dashboard Summary -->
+        <div class="dashboard-summary">
+
+            <div class="summary-card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Average Score</h3>
+                <p>{{ average_score }}%</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Highest Score</h3>
+                <p>{{ highest_score }}%</p>
+            </div>
+
+        </div>
+
+        <!-- Search Students -->
+        <div class="search-box">
+            <input type="text"
+                   id="searchStudent"
+                   placeholder="Search by name or roll number..."
+                   onkeyup="searchStudent()">
+        </div>
+
+        <!-- Download CSV Button -->
+        <a href="/export-results" class="export-btn">
+            Download Results (CSV)
+        </a>
+
+        <!-- Students Table -->
         <div class="table-container">
 
             <table>
@@ -33,6 +69,7 @@
                 </thead>
 
                 <tbody>
+
                     {% for student in students %}
                     <tr>
                         <td>{{ student[0] }}</td>
@@ -41,6 +78,7 @@
                         <td>{{ student[3] }}</td>
                         <td>{{ student[4] }}</td>
                         <td>{{ student[5] }}</td>
+
                         <td>
                             <span class="percentage">
                                 {{ student[6] }}%
@@ -56,15 +94,56 @@
                         </td>
                     </tr>
                     {% endif %}
+
                 </tbody>
             </table>
 
         </div>
 
-        <a href="/" class="btn admin-back-btn">Back to Home</a>
+        <!-- Navigation Buttons -->
+        <a href="/" class="btn admin-back-btn">
+            Back to Home
+        </a>
+
+        <a href="/admin-logout" class="btn admin-back-btn">
+            Logout
+        </a>
 
     </div>
 </div>
+
+<!-- Search JavaScript -->
+<script>
+
+function searchStudent() {
+
+    var input = document.getElementById("searchStudent");
+    var filter = input.value.toLowerCase();
+
+    var table = document.querySelector("table");
+    var rows = table.getElementsByTagName("tr");
+
+    for (var i = 1; i < rows.length; i++) {
+
+        var name = rows[i].getElementsByTagName("td")[1];
+        var roll = rows[i].getElementsByTagName("td")[2];
+
+        if (name && roll) {
+
+            var nameText = name.textContent.toLowerCase();
+            var rollText = roll.textContent.toLowerCase();
+
+            if (nameText.includes(filter) || rollText.includes(filter)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+
+        }
+    }
+}
+
+</script>
 
 </body>
 </html>
